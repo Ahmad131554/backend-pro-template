@@ -57,9 +57,8 @@ export const register = async (
 
   let profilePicture: string | null = null;
   if(file){
-    profilePicture = `uploads/profiles/${file.path}`; 
-  }
-  if(userData.profilePicture && userData.profilePicture.trim() !== ""){
+    profilePicture = `uploads/profiles/${file.filename}`; 
+  }else if(userData.profilePicture && userData.profilePicture.trim() !== ""){
     profilePicture = userData.profilePicture;
   }
  
