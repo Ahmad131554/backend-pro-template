@@ -51,13 +51,18 @@ const sanitizeUser = (user: any): PublicUserDto => {
 };
 
 export const register = async (
-  userData: RegisterRequestDto
+  userData: RegisterRequestDto,file: Express.Multer.File | undefined
 ): Promise<LoginResponseDto> => {
   const { email, username, password } = userData;
-  const profilePicture =
-    userData.profilePicture && userData.profilePicture.trim() !== ""
-      ? userData.profilePicture
-      : null;
+
+  let profilePicture: string | null = null;
+  if(file){
+    profilePicture = `uploads/profiles/${file.path}`; 
+  }
+  if(userData.profilePicture && userData.profilePicture.trim() !== ""){
+    profilePicture = userData.profilePicture;
+  }
+ 
 
   // Check if user already exists
   const existingUser = await User.findOne({

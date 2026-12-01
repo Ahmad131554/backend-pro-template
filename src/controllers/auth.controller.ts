@@ -12,9 +12,9 @@ import type {
 
 export const register = asyncHandler(async (req: Request, res: Response) => {
   const userData: RegisterRequestDto = req.body;
-  // const file = req.file;
+  const file = req.file;
 
-  const result = await authService.register(userData);
+  const result = await authService.register(userData,file);
 
   res
     .status(201)
