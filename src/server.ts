@@ -25,6 +25,9 @@ async function startServer() {
     AppLogger.info("Starting server...");
 
     await connectMongo();
+
+    // enable it to seed default roles on server start
+    // await seedRoles();
     AppLogger.info("Database connected successfully");
 
     // ------------------------------------------------------------
